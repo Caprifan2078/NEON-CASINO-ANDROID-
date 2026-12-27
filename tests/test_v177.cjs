@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('fs'), assert=require('node:assert/strict');
-const js=fs.readFileSync('web/app.js','utf8');
+const js=fs.readFileSync('web/app.js','utf8').replace(/\r\n/g,'\n');
 const java=fs.readFileSync('app/src/main/java/com/neon/play/simulator/MainActivity.java','utf8');
 const html=fs.readFileSync('web/index.html','utf8');
 const css=fs.readFileSync('web/app.css','utf8');
