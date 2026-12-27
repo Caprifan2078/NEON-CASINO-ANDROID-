@@ -4,14 +4,13 @@
 
 ## Где код
 
-- Исходники и сборка: ветка [`qa/android-apk-build`](../../tree/qa/android-apk-build) — стандартный Android-проект (Gradle, `app/`, `web`-ассеты, CI `build-android.yml`).
-- Описание версии 1.7.4 и исправлений: `README_RU.md` и `QA_REPORT_v174_RU.md` в этой ветке.
+- Исходники и сборка: ветка [`security/privacy-safeguards-20261115`](../../tree/security/privacy-safeguards-20261115) — актуальная линия v1.8.0 со всеми QA-исправлениями, сборкой Android APK и privacy-проверками (стандартный Android-проект: Gradle, `app/`, `web`-ассеты). Более ранняя ветка [`qa/android-apk-build`](../../tree/qa/android-apk-build) оставлена для истории.
 - `main` содержит только эту страницу-указатель.
 
 ## Сборка
 
 ```bash
-git switch qa/android-apk-build
+git switch security/privacy-safeguards-20261115
 gradle assembleDebug
 ```
 
