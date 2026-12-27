@@ -50,6 +50,7 @@ public final class MainActivity extends Activity {
     private String exportContents;
     private int rendererRestarts;
     private boolean destroyed;
+    private boolean backPending;
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -282,8 +283,12 @@ public final class MainActivity extends Activity {
         } else if (request == EXPORT_REQUEST) {
             String payload = exportContents;
             exportContents = null;
+            if (resultCode != RESULT_OK) {
+                // The user cancelled the picker; do not report an error toast.
+                return;
+            }
             boolean written = false;
-            if (payload != null && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            if (payload != null && data != null && data.getData() != null) {
                 try (OutputStream stream = getContentResolver().openOutputStream(data.getData(), "w")) {
                     if (stream != null) {
                         stream.write(payload.getBytes(StandardCharsets.UTF_8));
@@ -300,10 +305,13 @@ public final class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (webView == null) { super.onBackPressed(); return; }
+        if (backPending) return;
+        backPending = true;
         webView.evaluateJavascript("(function(){if(typeof state!=='undefined'&&state.modal){state.modal=null;renderModal();return true;}" +
                 "var side=document.querySelector('.sidebar');var shade=document.querySelector('.mobile-nav-backdrop');" +
                 "if(side&&side.classList.contains('open')){if(typeof setMobileNav==='function')setMobileNav(false);else{side.classList.remove('open');if(shade)shade.classList.remove('show');document.body.classList.remove('nav-visible');}return true;}" +
                 "return false})()", value -> {
+            backPending = false;
             if (!"true".equals(value) && !isFinishing()) {
                 new AlertDialog.Builder(this).setMessage("Закрыть NEON CASINO?")
                         .setPositiveButton("Закрыть", (d, w) -> finish())
